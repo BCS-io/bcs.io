@@ -8,8 +8,6 @@ require("turbolinks").start()
 require("channels")
 require("jquery")
 
-require("packs/slide")
-
 require.context('../images', true);
 
 // Client Side Validation

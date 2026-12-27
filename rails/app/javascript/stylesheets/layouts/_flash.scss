@@ -27,8 +27,15 @@
         height: 5rem;
         font-size: 1.875rem;
 
+        animation: flash-fly-away 7s ease-in 3s forwards;
+
         @include respond(phone) {
             font-size: 1.25rem;
+        }
+
+        // Stay still, then go, for people who ask their device for less movement
+        @media (prefers-reduced-motion: reduce) {
+            animation-timing-function: step-end;
         }
     }
 
@@ -39,5 +46,14 @@
     &__icon {
         height: 4.375rem;
         width: 10%;
+    }
+}
+
+// The balloon hangs below the message, and is nearly 15% of the screen's width tall,
+// so the message has to rise that much further to take the whole balloon with it
+@keyframes flash-fly-away {
+    to {
+        transform: translateY(calc(-5rem - 15vw));
+        visibility: hidden;
     }
 }
