@@ -61,7 +61,7 @@ ansible
 
 ## Installation
   - From script the root
-    1. `bin/ansible-galaxy-requirements` - installs Ansible libraires required
+    1. `bin/ansible-setup` - installs the pinned Ansible version and the roles required
     2. `bin/ansible-playbook` - provisions the server using this Ansible setup
 
 ## Example of running a task

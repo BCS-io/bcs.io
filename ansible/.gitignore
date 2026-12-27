@@ -9,4 +9,7 @@
 # ansible
 secrets.yml
 
+# pinned Ansible installed by bin/ansible-setup
+.venv/
+
 *.retry

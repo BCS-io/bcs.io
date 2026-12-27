@@ -4,6 +4,15 @@
 
 Monorepo for [BCS.io](1) website. Installation is to an Ubuntu server instance configured by Terraform with [Dokku](2) providing a PaaS instance which the Rails instance is run on.
 
+## Setup machine to run on
+```
+bin/ansible-setup
+```
+
+Installs Ansible 2.14.2 into `ansible/.venv`, and the roles it needs. Requires Python 3.11 (`mise install python@3.11` or `brew install python@3.11`).
+
+Don't use `brew install ansible`: Homebrew only has newer versions, which can't run this playbook. The `bin/` scripts ignore it. The reasons are in `ansible/requirements.txt`.
+
 ## Commits
 The repository is for reference and the code is heavily rebased which will make the commits impossibly clean but a useful reference when developing a new website.
 
@@ -42,6 +51,8 @@ Terraform configuration is specific for a single cloud provider. Only would be r
 ### Create a server
 1. Create new server by environment
 2. Provision with Ansible playbook
+  - Update ansible/web/vars/secrets.yml (see secrets.example.yml for template)
+  - Add staging.key and production.key
 3. Deploy code
 4. Provision with Ansible playbook (Required for SSL)
 

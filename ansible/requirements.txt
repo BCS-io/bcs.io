@@ -1,0 +1,11 @@
+# Ansible itself, installed by bin/ansible-setup into ansible/.venv
+#
+# Pinned on purpose - do not use Homebrew's ansible, it only ships the latest:
+#   - ansible-core 2.16+ removed `include:`, which the (unmaintained)
+#     jnv.unattended-upgrades role in requirements.yml still uses
+#   - ansible-core 2.20+ also drops Python 3.8, which is what the
+#     Ubuntu 20.04 servers run
+#
+# ansible-core 2.14 needs Python 3.9 - 3.11 on this machine
+ansible==7.2.0
+ansible-core==2.14.2

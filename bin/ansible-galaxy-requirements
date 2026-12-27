@@ -6,10 +6,13 @@
 
 force=''
 
+# Version pinned in ansible/requirements.txt - not the Homebrew one
+ansible_galaxy='./ansible/.venv/bin/ansible-galaxy'
+
 list() {
   echo
   echo "List installed libraries"
-  ansible-galaxy list
+  ${ansible_galaxy} list
 }
 
 
@@ -22,6 +25,11 @@ print_usage() {
   printf "  -l list installed libraries\n"
   printf "Example: bin/ansible-galaxy-requirements -i -f \n"
 }
+
+if [ ! -x "$ansible_galaxy" ]; then
+  printf "Ansible is not installed for this project. Run: bin/ansible-setup\n"
+  exit 1
+fi
 
 while getopts 'fhil' flag; do
   case "${flag}" in
@@ -40,4 +48,4 @@ if (( $OPTIND == 1 )); then
   exit 1
 fi
 
-ansible-galaxy install -r ansible/requirements.yml ${force}
+${ansible_galaxy} install -r ansible/requirements.yml ${force}

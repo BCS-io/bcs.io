@@ -40,4 +40,10 @@ fi
 
 ansible_path="./ansible/web"
 
-(cd $ansible_path && ansible-playbook site.yml --inventory ${environment}  --tags "${tags}")
+# Version pinned in ansible/requirements.txt - not the Homebrew one
+if [ ! -x ./ansible/.venv/bin/ansible-playbook ]; then
+  printf "Ansible is not installed for this project. Run: bin/ansible-setup\n"
+  exit 1
+fi
+
+(cd $ansible_path && ../.venv/bin/ansible-playbook site.yml --inventory ${environment}  --tags "${tags}")

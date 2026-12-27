@@ -6,9 +6,17 @@
 # main dokku library
 - name: dokku_bot.ansible_dokku
   src: https://github.com/dokku/ansible-dokku
-  version: v2020.1.1
+  version: v2021.2.22
 
 # unattended upgrades
 - name: jnv.unattended-upgrades
   src: https://github.com/jnv/ansible-role-unattended-upgrades
   version: master
+
+- name: geerlingguy.docker
+  src: https://github.com/geerlingguy/ansible-role-docker 
+  version: 2.7.0
+
+- name: nginxinc.nginx
+  src: https://github.com/nginxinc/ansible-role-nginx
+  version: 0.11.0

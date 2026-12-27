@@ -6,6 +6,10 @@
 
 - installing Ansible libraries required by 
 
+### ansible-setup
+
+- installs the version of Ansible this project needs, and its roles. Run this first.
+
 ### ansible-playbook
 
 - provisions a server for Dokku instance with Rails

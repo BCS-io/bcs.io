@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+
+#
+# ansible-setup
+#  - installs the version of Ansible this project needs into ansible/.venv
+#  - installs the Ansible roles the playbook needs
+#
+# Safe to re-run. To start again: rm -rf ansible/.venv && bin/ansible-setup
+# Use a different Python with: PYTHON=/path/to/python3.11 bin/ansible-setup
+#
+
+set -e
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+venv="ansible/.venv"
+python="${PYTHON:-python3.11}"
+
+if ! command -v "$python" > /dev/null; then
+  printf "%s not found. Install it with one of:\n" "$python"
+  printf "  mise install python@3.11\n"
+  printf "  brew install python@3.11\n"
+  exit 1
+fi
+
+if [ ! -x "$venv/bin/python" ]; then
+  "$python" -m venv "$venv"
+fi
+
+"$venv/bin/python" -m pip install --quiet --disable-pip-version-check -r ansible/requirements.txt
+
+bin/ansible-galaxy-requirements -i
+
+"$venv/bin/ansible" --version | head -1
