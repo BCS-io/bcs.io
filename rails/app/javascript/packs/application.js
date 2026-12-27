@@ -5,7 +5,6 @@
 
 require("@rails/ujs").start()
 require("turbolinks").start()
-require("@rails/activestorage").start()
 require("channels")
 require("jquery")
 
@@ -24,7 +23,5 @@ require("@client-side-validations/client-side-validations")
 // const images = require.context('../images', true)
 // const imagePath = (name) => images(name, true)
 
-require("trix")
-require("@rails/actiontext")
 
 import "stylesheets/application"

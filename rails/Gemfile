@@ -5,11 +5,8 @@ ruby '~> 2.7.0'
 
 gem 'bootsnap', '>= 1.4.2', require: false
 gem 'client_side_validations', '~> 18.0.0'
-gem 'devise'
 gem 'inline_svg', '~> 1.7.0'
 gem 'jbuilder', '~> 2.7'
-gem 'friendly_id', '~> 5.2.0'
-gem 'pg', '>= 0.18', '< 2.0'
 gem 'puma', '~> 4.3'
 gem 'rails', '~> 6.0.0'
 gem 'rack-dev-mark', '~> 0.7.0'
@@ -31,7 +28,6 @@ group :development do
   gem 'listen', '~> 3.2'
   gem 'guard-livereload', '~> 2.5', require: false
   gem 'rack-livereload'
-  gem 'rails-erd'
   gem 'solargraph'
   gem 'spring'
   gem 'spring-watcher-listen', '~> 2.0.0'

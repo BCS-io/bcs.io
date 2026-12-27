@@ -8,21 +8,7 @@ jobs:
   test:
     # Pinned: newer images may drop the Ruby, Node and Firefox this app tests with
     runs-on: ubuntu-24.04
-    services:
-      db:
-        image: postgres:11
-        env:
-          POSTGRES_PASSWORD: postgres
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
     env:
-      PGHOST: localhost
-      PGUSER: postgres
-      PGPASSWORD: postgres
       RAILS_ENV: test
     defaults:
       run:
@@ -47,9 +33,6 @@ jobs:
 
       - name: Install JavaScript packages
         run: yarn install --frozen-lockfile
-
-      - name: Prepare database
-        run: bundle exec rails db:prepare
 
       - name: Run tests
         run: bundle exec rails test

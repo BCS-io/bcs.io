@@ -13,8 +13,6 @@ require:
 - actionview
 - activejob
 - activemodel
-- activerecord
-- activestorage
 - activesupport
 domains: []
 reporters:
