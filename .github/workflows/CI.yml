@@ -1,8 +1,13 @@
 name: CI
 on: [push, pull_request]
+
+permissions:
+  contents: read
+
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Pinned: newer images may drop the Ruby, Node and Firefox this app tests with
+    runs-on: ubuntu-24.04
     services:
       db:
         image: postgres:11
@@ -14,46 +19,40 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      RAILS_ENV: test
+    defaults:
+      run:
+        working-directory: ./rails
     steps:
-      - uses: actions/checkout@v1
-      - name: Cache bundler
-        uses: actions/cache@v1
-        with:
-          path: rails/vendor/bundle
-          key: ${{ runner.os }}-gem-${{ hashFiles('**/rails/Gemfile.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-gem-
+      - uses: actions/checkout@v7
 
-      - name: Setup Ruby
-        uses: actions/setup-ruby@v1
+      # Ruby version comes from rails/.ruby-version, Bundler from Gemfile.lock.
+      # Installs and caches the gems.
+      - name: Setup Ruby and gems
+        uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 2.7
+          working-directory: rails
+          bundler-cache: true
+
+      # Same version as "engines" in rails/package.json, which the servers use
       - name: Setup Node
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v7
         with:
           node-version: '12.16.2'
-      - name: Install dependencies
-        working-directory: ./rails
-        env:
-          PGHOST: localhost
-          PGUSER: postgres
-          PGPASSWORD: postgres
-          RAILS_ENV: test
-        run: |
-          sudo apt-get -yqq install libpq-dev
-          gem install bundler
-          bundle config path vendor/bundle
-          bundle install --jobs 4 --retry 3
-          bundle exec rails db:prepare
-          yarn install
+          package-manager-cache: false
+
+      - name: Install JavaScript packages
+        run: yarn install --frozen-lockfile
+
+      - name: Prepare database
+        run: bundle exec rails db:prepare
 
       - name: Run tests
-        working-directory: ./rails
-        env:
-          PGHOST: localhost
-          PGUSER: postgres
-          PGPASSWORD: postgres
-          RAILS_ENV: test
-        run: |
-          bundle exec rails test
-          bundle exec rails test:system
+        run: bundle exec rails test
+
+      - name: Run browser tests
+        run: bundle exec rails test:system
