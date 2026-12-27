@@ -9,6 +9,10 @@ Minitest::Reporters.use!(
     Minitest.backtrace_filter
 )
 
+# Build the site's scripts and styles once, before the tests split into parallel
+# workers. Otherwise each worker builds them and reads the others' unfinished files
+Webpacker.compile
+
 class ActiveSupport::TestCase
   # Run tests in parallel with specified workers
   parallelize(workers: :number_of_processors)
